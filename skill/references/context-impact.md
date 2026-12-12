@@ -52,7 +52,7 @@ This applies to features, runbooks, and anything else a canonical file describes
 |---|---|---|
 | Added | Create it | Add it |
 | Behavior changed | Update it | Only if the situation that calls for it changed |
-| Removed | Delete it, and remove what other documents say about it: rules, modules, architecture, runbooks, links | Delete it |
+| Removed | Delete it, or cut that part if it also covers something that stays; and remove what other documents say about it: rules, modules, architecture, runbooks, links | Delete it, or match what's left |
 | Renamed or split | Rename or split it, and fix links to it | Match it |
 | Internal change, same behavior | Nothing | Nothing |
 
