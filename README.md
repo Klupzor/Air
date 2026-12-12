@@ -51,7 +51,7 @@ The same request is safe to repeat, and works when a second AI coding tool joins
 
 Templates remain useful — as a fallback when the current tool can't run the adoption workflow automatically, and as a reference when a human wants to see AIR's starting structure directly, without an agent involved.
 
-- **Can't automate adoption:** copy `AGENTS.md`, `PROJECT.md`, and `blueprint/` from [`skill/templates/`](skill/templates/) into the project root, replace the blueprint guidance with real knowledge as it accumulates, and add one file per product capability under `features/`.
+- **Can't automate adoption:** copy `AGENTS.md`, `PROJECT.md`, and `blueprint/` from [`skill/templates/`](skill/templates/) into the project root, replace the blueprint guidance with real knowledge as it accumulates, and add one file per product capability under `features/`, and one per operational procedure under `runbooks/` if the project has any.
 - **Existing project, doing it by hand:** don't overwrite what's already there — map your existing documentation onto AIR's categories the way [`skill/references/adoption.md`](skill/references/adoption.md) has an agent do it.
 - **Just want to see the shape of it:** [`examples/minimal-project/`](examples/minimal-project/) shows a filled-in example; `skill/templates/` shows the starting point.
 
@@ -67,6 +67,7 @@ This is a fallback path, not the recommended one — prefer asking an agent to a
 | Blueprint | Durable project knowledge: architecture, domain, modules, rules, decisions | [`SPEC.md` §7](SPEC.md#7-blueprint) |
 | Features | What the product does, in product terms — not an API reference | [`SPEC.md` §8](SPEC.md#8-features) |
 | Context Impact | After implementing, decide whether durable knowledge actually changed | [`SPEC.md` §12](SPEC.md#12-context-impact) |
+| Loadable context | Every piece of knowledge has a home an agent can open on its own, `PROJECT.md` says when to open each file, and the README is for people | [`SPEC.md` §21](SPEC.md#21-context-that-can-be-loaded-in-parts) |
 | Tool Integration | Project context is canonical and shared; a tool's integration is only an adapter around it, never a duplicate | [`SPEC.md` §19](SPEC.md#19-project-context-and-tool-integration) |
 
 AIR is conceptually independent of any specific AI coding agent (`SPEC.md` §18).

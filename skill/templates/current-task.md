@@ -37,6 +37,19 @@ section is missing or unclear.
 
 <!-- Which product capability (see features/) this task belongs to, if any. -->
 
+## Context to Read
+
+<!--
+Each canonical file and section the task depends on, and why, including
+every rule that applies (by name, without restating it). Point to a
+section, not a whole file, unless the file is short. Leave out what the
+task doesn't need: having opened a file while planning is no reason to
+list it. Don't list the code to change; that belongs in Scope.
+-->
+
+| Where | Why |
+|---|---|
+
 ## Decisions
 
 <!--
@@ -81,15 +94,12 @@ else — routine signatures, internal structure, naming — belongs under
 
 <!-- Implementation details explicitly delegated — no human decision was needed. -->
 
-## Applicable Rules
-
-<!-- Pointers to the specific blueprint/rules.md entries this task must respect. Do not restate the rule text. -->
-
 ## Expected Context Impact
 
 <!--
-A best-effort note on which canonical documents this task is likely to
-affect (see the AIR Skill's references/context-impact.md). This is a starting guess
-for the implementer, not a binding commitment — the actual Context
-Impact Check happens after implementation.
+The canonical documents and PROJECT.md rows this task is expected to
+create, change, or delete (see the AIR Skill's
+references/context-impact.md). It's an estimate, not a commitment: the
+actual Context Impact Check happens after implementation, and whoever
+reviews compares this with the diff.
 -->

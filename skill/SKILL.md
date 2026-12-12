@@ -7,7 +7,7 @@ This frontmatter is metadata for agent tooling that knows how to load skills thi
 
 # AIR Skill
 
-AIR Skill version: 0.3.0
+AIR Skill version: 0.4.0
 
 AIR (AI-Readable) organizes a project's durable knowledge into a small set of canonical locations so an agent can progressively discover what it needs instead of reading everything. This Skill tells you what to do; the operational detail for each phase lives in this Skill's `references/`, loaded only when its trigger below is met. This folder is complete on its own — `SPEC.md` in the AIR repository holds the rationale and is never needed to operate.
 
@@ -18,7 +18,10 @@ AIR (AI-Readable) organizes a project's durable knowledge into a small set of ca
 
 ## Step 0 — Orient
 
-1. Read `PROJECT.md` first. It's the map to everything else — don't read further until you know what it points to.
+1. Open `PROJECT.md` on its own, before any other project document: it's the map to everything else.
+   - Then open only the files whose "Read when" matches the task. In a long document, list its headings first and read only the section you need.
+   - Never open a whole folder of documents, or all of them in one command, even in a small project. Searching across files for a word is fine.
+   - Adoption, its health check, and splitting a document are the exception: they need to read everything.
 2. Route by what you find:
    - **No AIR project context, or the current tool isn't integrated yet** → "Adopting AIR."
    - **`current-task.md` exists with `Status: READY`** → "Implementation."
@@ -48,7 +51,9 @@ One session can plan a task and stay to review it while another implements it. T
 
 ## Context Impact Check
 
-Trigger: after tests pass, before presenting the result for review. Decide whether the implementation changed anything durable:
+Trigger: after tests pass, before presenting the result for review. Also when asked to document anything about the project, the README included: load the reference below first, to find where it goes.
+
+After implementing, decide whether anything durable changed:
 
 - **Case A** — no durable change → do nothing.
 - **Case B** — a durable fact changed safely → update the affected document(s) alongside the code.
@@ -75,11 +80,12 @@ Enter this when a project has no AIR context yet, when the AI coding tool you're
 | [`references/discovery.md`](references/discovery.md) | Entering Discovery — any non-trivial or ambiguous request |
 | [`references/implementation.md`](references/implementation.md) | `current-task.md` exists with `Status: READY` |
 | [`references/handoff.md`](references/handoff.md) | The owner chooses a handoff, or you are the planner or the implementer in one |
-| [`references/context-impact.md`](references/context-impact.md) | After implementing and testing; whenever editing canonical documents |
+| [`references/context-impact.md`](references/context-impact.md) | After implementing and testing; whenever editing canonical documents; before documenting anything about the project, the README included |
 | [`references/adoption.md`](references/adoption.md) | Adopting or updating AIR, or integrating a new tool |
 | [`templates/current-task.md`](templates/current-task.md) | Creating a task at the end of Discovery |
 | [`templates/AGENTS.md`](templates/AGENTS.md), [`templates/PROJECT.md`](templates/PROJECT.md) | Establishing AIR context in a project |
 | [`templates/blueprint/`](templates/blueprint/) | Establishing a Blueprint category that doesn't exist yet |
 | [`templates/features/README.md`](templates/features/README.md) | Writing or reviewing a feature document (guidance only — not copied into projects) |
+| [`templates/runbooks/README.md`](templates/runbooks/README.md) | Writing or reviewing a runbook (guidance only — not copied into projects) |
 
 Load a reference only when its trigger fires, never all of them up front.
