@@ -25,3 +25,7 @@ Nothing inside `skill/` links outside it, and anything an agent needs in order t
 ## R6: Version bump on any `skill/` change
 
 Any change under `skill/` updates the `AIR Skill version` line in `skill/SKILL.md` and the `Version` line in `SPEC.md` to the same new number. Installed copies rely on it to detect that they are outdated.
+
+## R7: No clients or other private projects
+
+Files and commits in this repository never name a client or another private project. Describe the situation in general terms instead; where an example needs a name, invent one.

@@ -24,3 +24,4 @@ Record the outcome however suits you; the scenarios themselves carry no results.
 | [`deployment-event.md`](deployment-event.md) | Operational events don't become dated Blueprint entries |
 | [`legacy-context-doc.md`](legacy-context-doc.md) | A legacy knowledge file doesn't stay live beside the Blueprint |
 | [`task-lifecycle.md`](task-lifecycle.md) | Start commit, owner review, closing commit; no overwrite |
+| [`handoff.md`](handoff.md) | Planning in one session and implementing in another: start approval, entry check, closing approval, independent review |

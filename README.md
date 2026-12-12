@@ -63,6 +63,7 @@ This is a fallback path, not the recommended one — prefer asking an agent to a
 |---|---|---|
 | Discovery | Ambiguity gets resolved in conversation before anything durable is written | [`SPEC.md` §4](SPEC.md#4-discovery-phase) |
 | `current-task.md` | The single, temporary implementation contract — committed when the task starts, deleted by the commit that closes it | [`SPEC.md` §6](SPEC.md#6-current-taskmd) |
+| Handoff | Optionally, one session plans and reviews a task and another implements it, with the owner approving start and close | [`SPEC.md` §20](SPEC.md#20-handoff) |
 | Blueprint | Durable project knowledge: architecture, domain, modules, rules, decisions | [`SPEC.md` §7](SPEC.md#7-blueprint) |
 | Features | What the product does, in product terms — not an API reference | [`SPEC.md` §8](SPEC.md#8-features) |
 | Context Impact | After implementing, decide whether durable knowledge actually changed | [`SPEC.md` §12](SPEC.md#12-context-impact) |

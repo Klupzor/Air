@@ -46,7 +46,7 @@ Create current-task.md
 
 **Readiness check.** Before writing anything durable, verify the task actually meets the bar below. If it doesn't, that's a sign Discovery isn't finished, not a sign to write a task file anyway.
 
-**Create current-task.md.** Only now does the implementation contract get written, from [`../templates/current-task.md`](../templates/current-task.md), with `Status: READY`.
+**Create current-task.md.** Only now does the implementation contract get written, from [`../templates/current-task.md`](../templates/current-task.md), with `Status: READY`. If the owner chose a handoff, load [`handoff.md`](handoff.md) first.
 
 ## Discovery Readiness checklist
 
@@ -59,8 +59,10 @@ A task is ready for `current-task.md` only when all of the following hold:
 - Scope is understood: what's in, what's out.
 - Constraints are understood.
 - Acceptance criteria can be stated concretely.
+- Every fact the contract relies on (names, paths, repositories, commands) was checked at its source, including the ones the human gave you. One that can't be checked in the repository carries its source, or is asked.
+- The contract's text respects the project's rules. Check this once it's written and before it's committed: git history keeps the text after the closing commit deletes the file.
 - Every design detail that could materially diverge between implementers is either decided or explicitly delegated (see the next section).
-- The branch is decided: a new branch (named) when the change is large enough to review or discard on its own, or the current branch. The human confirms it.
+- The branch is decided: a new branch (named) when the change is large enough to review or discard on its own, or the current branch. The human confirms it. If it's a new branch, offer a handoff in that same question: this session implements the task, or another one does and this one reviews it. If it's the current branch, don't mention it.
 - No material unresolved question remains.
 
 Do not create a `READY` task prematurely. If any of the above is still open, stay in conversation.

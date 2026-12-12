@@ -1,11 +1,11 @@
 <!--
 The single active implementation contract for the project. It exists
 only between Discovery converging and the commit that closes the task:
-the implementer's start commit adds it on the branch named below, and
-the closing commit (approved or abandoned) deletes it. Never overwrite
-a READY task with a new one — close it first. The record of the task is
-git history; this file is never archived. Full lifecycle: the AIR
-Skill's references/implementation.md.
+the start commit adds it on the branch named below, and the closing
+commit (approved or abandoned) deletes it. Never overwrite a READY task
+with a new one — close it first. The record of the task is git history;
+this file is never archived. Full lifecycle: the AIR Skill's
+references/implementation.md.
 -->
 
 # Current Task
@@ -25,7 +25,7 @@ conversation.
 <!--
 Decided with the human during Discovery: "new branch <name>" for a
 change large enough to review or discard on its own, otherwise "current
-branch". The implementer makes the start commit here and asks if this
+branch". The start commit is made here; whoever makes it asks if this
 section is missing or unclear.
 -->
 

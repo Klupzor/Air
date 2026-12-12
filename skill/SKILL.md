@@ -1,13 +1,13 @@
 ---
 name: air
-description: Use when a project has adopted the AIR (AI-Readable) framework, or when a human asks to adopt AIR into a project — including a project another AI coding tool already adopted AIR into. Teaches Discovery, Implementation, Context Impact, and Adoption workflows for progressively discovering project context, integrating the current tool with it, and safely changing an AIR-organized project.
+description: Use when a project has adopted the AIR (AI-Readable) framework, or when a human asks to adopt AIR into a project — including a project another AI coding tool already adopted AIR into. Teaches Discovery, Implementation, Handoff between sessions, Context Impact, and Adoption workflows for progressively discovering project context, integrating the current tool with it, and safely changing an AIR-organized project.
 ---
 
 This frontmatter is metadata for agent tooling that knows how to load skills this way; if your tooling doesn't use it, the rest of this document stands on its own.
 
 # AIR Skill
 
-AIR Skill version: 0.2.1
+AIR Skill version: 0.3.0
 
 AIR (AI-Readable) organizes a project's durable knowledge into a small set of canonical locations so an agent can progressively discover what it needs instead of reading everything. This Skill tells you what to do; the operational detail for each phase lives in this Skill's `references/`, loaded only when its trigger below is met. This folder is complete on its own — `SPEC.md` in the AIR repository holds the rationale and is never needed to operate.
 
@@ -42,6 +42,10 @@ Enter Implementation once `current-task.md` exists with `Status: READY`. Treat i
 4. Owner review — present the result and iterate
 5. Close — the closing commit deletes `current-task.md`
 
+## Handoff
+
+One session can plan a task and stay to review it while another implements it. This is optional. **Load [`references/handoff.md`](references/handoff.md)** when the owner chooses it during Discovery; when the owner, or the message that started you, says another session planned the task and is still involved; or when you are that planner. A `current-task.md` left by an earlier conversation isn't a handoff — follow "Implementation."
+
 ## Context Impact Check
 
 Trigger: after tests pass, before presenting the result for review. Decide whether the implementation changed anything durable:
@@ -70,6 +74,7 @@ Enter this when a project has no AIR context yet, when the AI coding tool you're
 |---|---|
 | [`references/discovery.md`](references/discovery.md) | Entering Discovery — any non-trivial or ambiguous request |
 | [`references/implementation.md`](references/implementation.md) | `current-task.md` exists with `Status: READY` |
+| [`references/handoff.md`](references/handoff.md) | The owner chooses a handoff, or you are the planner or the implementer in one |
 | [`references/context-impact.md`](references/context-impact.md) | After implementing and testing; whenever editing canonical documents |
 | [`references/adoption.md`](references/adoption.md) | Adopting or updating AIR, or integrating a new tool |
 | [`templates/current-task.md`](templates/current-task.md) | Creating a task at the end of Discovery |

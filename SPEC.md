@@ -1,6 +1,6 @@
 # AIR Specification
 
-Version: 0.2.1
+Version: 0.3.0
 
 AIR (AI-Readable) is a project-organization and agent-workflow framework. This document is the normative specification of AIR: what it is, what it requires, and what it deliberately leaves out. It describes AIR independently of any particular AI vendor, coding agent, or tool.
 
@@ -73,7 +73,7 @@ Discovery is interactive: the agent asks the human rather than guessing on their
 
 ## 5. Implementation Phase
 
-Implementation begins once `current-task.md` exists with `Status: READY`. It is typically carried out by a fresh agent with no access to the Discovery conversation that produced the task — `current-task.md` alone must be sufficient. The agent commits the task, executes it (reading only the context it requires, implementing, testing, and running a Context Impact Check), and presents the result to the owner, who reviews it and decides when the task closes. The full procedure is defined in [`skill/references/implementation.md`](skill/references/implementation.md).
+Implementation begins once `current-task.md` exists with `Status: READY`. It is typically carried out by a fresh agent with no access to the Discovery conversation that produced the task — `current-task.md` alone must be sufficient. When the planning session stays to review that agent's work, §20 defines who does what. The task is committed, and the agent executes it (reading only the context it requires, implementing, testing, and running a Context Impact Check). The result is presented to the owner, who reviews it and decides when the task closes. The full procedure is defined in [`skill/references/implementation.md`](skill/references/implementation.md).
 
 ## 6. `current-task.md`
 
@@ -230,3 +230,23 @@ The exact mechanism for registering a Skill or configuring an instruction entry 
 Tool-specific mechanisms belong in operational guidance ([`skill/references/adoption.md`](skill/references/adoption.md)), not in this document, consistent with §2's separation of concerns. Updating the AIR Skill in a tool replaces the Skill as a whole and never alters a project's context. The objective throughout:
 
 > Adapt the agent to the project, not the project context to every agent.
+
+## 20. Handoff
+
+A task can be planned in one session and implemented in another while the first stays to review the result. Handoff is the optional step between Discovery (§4) and Implementation (§5) that makes this safe. It is not a phase of its own, and a single session doing everything remains fully valid.
+
+It separates three roles:
+
+- **The owner** approves starting, any changed decision, and closing.
+- **The planner** owns the contract and reviews the result. It writes no code, so its review stays independent.
+- **The implementer** writes the code, and checks the contract against the repository before relying on it.
+
+Five principles follow from the split:
+
+- **The contract must stand on its own.** The implementer never saw the Discovery conversation, so the owner approves the written contract rather than the design discussed, and the planner commits it before the other session starts: git is the only thing both sessions are sure to share.
+- **Approval does not stretch.** It reaches the implementer through another session, in the owner's own words, and covers only what they say.
+- **A report is not evidence.** The planner verifies the result itself, against both the contract and what the owner originally asked for.
+- **The models can differ.** The most capable model plans and reviews; a cheaper one can implement, and the smaller it is, the more detailed the contract has to be.
+- **The sessions share one language.** The contract and the messages between sessions are in English, while the owner is addressed, and quoted, in their own language.
+
+Roles belong to the task, not to a session or a tool: any session can take over either one from the task's branch. The project still has at most one active task (§6), and Handoff adds no orchestrator or registry (§16). The procedure is defined in [`skill/references/handoff.md`](skill/references/handoff.md).

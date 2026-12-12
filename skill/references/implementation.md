@@ -8,19 +8,21 @@ How a READY `current-task.md` becomes finished, reviewed work. Written for a fre
 
 `current-task.md` is in git from the start commit to the closing commit. Between them, any agent — in this session or a later one, in any tool — can resume by checking out the task's branch and reading the file.
 
+**Handoff.** Load [`handoff.md`](handoff.md) before going on only if the owner, or the message that started you, says another session planned the task and is still involved — waiting for your report, or reviewing the work — or if you are that planner. A task planned in an earlier conversation, with nobody waiting, is not a handoff: follow this document as it is, start commit included.
+
 ## 1. Read `current-task.md`
 
 Read it in full before doing anything else: objective, scope, constraints, acceptance criteria, `Branch`, and especially `Design Details`. If something Implementation needs is missing, that's a gap in the contract — raise it rather than inventing an answer.
 
 ## 2. Start commit
 
-Put the task into git before writing any code:
+Put the task into git before writing any code. In a handoff, the planner does this.
 
 - Use the branch the task's `Branch` section names — create it if it says "new branch", stay put if it says "current branch".
 - If `Branch` is missing or unclear, ask the owner which branch to use before committing. Never silently start a task that calls for its own branch on the current one.
 - Commit `current-task.md` alone, with a message summarizing the objective.
 
-If the start commit already exists (you're resuming), skip this step.
+If the start commit already exists (you're resuming, or the task was handed off), skip this step.
 
 ## 3. Execute
 
