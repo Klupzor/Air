@@ -11,9 +11,11 @@ Which file is the canonical home of each AIR concept. Everything else references
 | Task workflow (start commit, execute, owner review, close) | `skill/references/implementation.md` (principle and lifecycle summary in `SPEC.md` §6) |
 | Handoff between sessions: roles, entry check, approvals, review | `skill/references/handoff.md` (principle in `SPEC.md` §20) |
 | Case A/B/C, current-state rule, feature test, writing rules, CONTEXT CONFLICT format | `skill/references/context-impact.md` |
-| Acquisition and installation (Cases A–E), integration rules, health check | `skill/references/adoption.md` |
+| Where knowledge goes, the README rule, the `PROJECT.md` index and keeping it in step with the code, headings, English for files and code | `skill/references/context-impact.md` |
+| Acquisition and installation (Cases A–E), integration rules, health check, splitting a mixed document | `skill/references/adoption.md` |
 | `current-task.md` fields, including `Branch` | `skill/templates/current-task.md` |
 | What belongs in each Blueprint category | `skill/templates/blueprint/*` |
 | Feature-document guidance and its canonical example | `skill/templates/features/README.md` |
+| Runbook guidance | `skill/templates/runbooks/README.md` |
 | Essential rules that hold without the Skill | `skill/templates/AGENTS.md` (copied verbatim into `examples/minimal-project/`) |
 | Onboarding narrative (Quick Start) | `README.md` |

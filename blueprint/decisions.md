@@ -29,3 +29,19 @@ The project's context is shared and canonical; each AI coding tool gets only a t
 ## D7: Handoff is optional and separates who plans from who implements
 
 A task can be planned in one session and implemented in another while the first stays to review it, or done entirely in one. When it is handed off, the planner owns the contract, makes the start commit, and reviews without writing code; the implementer writes the code and makes every later commit; the owner approves starting and closing. Handoff stays plain Markdown and agent judgment (D1), and there is still only one active task. The most capable model plans and reviews while a cheaper one can implement, and the contract and every message between sessions are in English.
+
+## D8: Procedures live in `runbooks/`, and a README is never a canonical home
+
+Each operational procedure has its own file in `runbooks/`. A single operations file, or the README, would grow into the next file that holds everything, which an agent can only load whole.
+
+## D9: The contract names the context to read
+
+`current-task.md` lists the files and sections its task needs, and working rules are always read, listed or not, so loading little never means missing a rule.
+
+## D10: `PROJECT.md` is the only index
+
+It lists every canonical file and says when to read it: an agent always reads it, so one look is enough, and files carry no "Read when" of their own. The price is that a file's row changes in the same commit as the file.
+
+## D11: Files and code are in English
+
+This holds in every project that uses AIR, so names and searches work the same everywhere. People are addressed in their own language.

@@ -5,7 +5,7 @@ How a project starts using AIR, how each AI coding tool that works on it gets in
 Three things are involved and must not be confused:
 
 - **The AIR repository** (`https://github.com/Klupzor/Air`) — where AIR is acquired from. Never copied into a project.
-- **Project Context** — the project's own durable knowledge: `AGENTS.md`, `PROJECT.md`, `blueprint/`, `features/`, and `current-task.md` while a task is active. Shared by every tool.
+- **Project Context** — the project's own durable knowledge: `AGENTS.md`, `PROJECT.md`, `blueprint/`, `features/`, `runbooks/`, and `current-task.md` while a task is active. Shared by every tool.
 - **Tool Integration** — whatever one tool needs to find and apply AIR: this Skill installed in the tool, or an instruction file pointing at the Project Context. It adapts the tool to the project and never holds project knowledge.
 
 ## Acquiring AIR
@@ -43,17 +43,19 @@ Then work in this order: establish Project Context if it's missing ("Establishin
 
 ## Establishing project context
 
+In a new or an existing project, this includes filling in `PROJECT.md`: one row per canonical file, each with its "Read when."
+
 ### New project
 
-Copy `AGENTS.md`, `PROJECT.md`, and the `blueprint/` files from this Skill's `templates/`. The blueprint templates are seeds: replace their guidance with real content as it becomes known, and leave a file short rather than invent knowledge. Create `features/` with one file per capability the product already has — but don't copy `templates/features/README.md`; it's guidance for agents, not a project file.
+Copy `AGENTS.md`, `PROJECT.md`, and the `blueprint/` files from this Skill's `templates/`. The blueprint templates are seeds: replace their guidance with real content as it becomes known, and leave a file short rather than invent knowledge. Create `features/` with one file per capability the product already has — but don't copy `templates/features/README.md`; it's guidance for agents, not a project file. Create `runbooks/` only when the project has a procedure to record, and don't copy its guidance file either.
 
 ### Existing project
 
 Don't overwrite or duplicate what's already there.
 
 1. Inspect the project for existing knowledge: READMEs, design docs, wikis, ADRs, older agent context files.
-2. Work out which of them already cover architecture, domain, rules, decisions, or features — even partly, even under other names.
-3. Propose a mapping onto AIR's categories. An existing document can stay where it is and become the canonical home; the project doesn't have to match the template layout.
+2. Work out which of them already cover architecture, domain, rules, decisions, features, or operational procedures — even partly, even under other names.
+3. Propose a mapping onto AIR's categories. An existing document can stay where it is and become the canonical home if an agent can read the part about one category without loading the rest; otherwise propose splitting it ("Splitting a mixed document"). A README never becomes one. The project doesn't have to match the template layout.
 4. Ask the human before any reorganization that could destroy, obscure, or merge information. For example:
 
    ```text
@@ -66,7 +68,18 @@ Don't overwrite or duplicate what's already there.
    ```
 
 5. Preserve information: move or link rather than delete, unless the human approves removal.
-6. Finish with every legacy knowledge document in exactly one state: **canonical** (`PROJECT.md` points to it as the home for a category) or **retired** (a banner at the top — "Superseded by `blueprint/…`; do not update" — and nothing points to it as a live source). A legacy file left live beside the Blueprint becomes a second, drifting copy, whatever it's called.
+6. Finish with every legacy knowledge document in exactly one state: **canonical** (`PROJECT.md` points to it as the home for a category) or **retired** (a banner at the top — "Superseded by `blueprint/…`; do not update" — and nothing points to it as a live source). A legacy file left live beside the Blueprint becomes a second, drifting copy, whatever it's called. The README is the exception: it stays, reduced to what a README is for ([`context-impact.md`](context-impact.md)).
+
+### Splitting a mixed document
+
+For a document that mixes categories, such as a README that holds everything. It applies during adoption and later, as an ordinary task.
+
+1. List every section with its destination: a home, "already there," or "history, not carried over."
+2. Get the owner's approval for that list.
+3. Where the document and the canonical home disagree, ask which is right instead of copying either.
+4. Move commands and exact procedures word for word.
+5. Update the links that pointed at moved sections, in other documents too.
+6. Check at the end that each section in the list ended up where the list says.
 
 ## Adding a tool integration
 
@@ -100,9 +113,13 @@ Repeating adoption, from any tool, never recreates Project Context, never duplic
 
 ## Health check
 
-When adoption runs in a project that already has AIR, report — don't fix — drift you notice:
+When adoption or an update runs in a project that already has AIR, report — don't fix — drift you notice:
 
-- Blueprint files past roughly 200 lines, or containing dated entries and history narration.
+- Blueprint files or the README past roughly 200 lines.
+- Blueprint files, runbooks, or the README containing dated entries and history narration.
+- A README that holds category knowledge, procedures, status, or history — and where it contradicts a canonical document, without deciding which is right. Offer the split as a separate task.
+- A project `AGENTS.md` that lacks rules [the current template](../templates/AGENTS.md) has.
+- Canonical files missing from `PROJECT.md`, rows that point to nothing, or a map without "Read when."
 - Template guidance copied in as project content, such as the features guidance file.
 - A live legacy knowledge store beside the Blueprint.
 - A READY `current-task.md` with no start commit, or on a branch other than the one it names.

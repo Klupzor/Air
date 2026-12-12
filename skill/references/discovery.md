@@ -58,6 +58,7 @@ A task is ready for `current-task.md` only when all of the following hold:
 - Human decisions were made explicitly — not assumed, not simulated.
 - Scope is understood: what's in, what's out.
 - Constraints are understood.
+- `Context to Read` lists every canonical section the implementation depends on, the working rules that apply included, and nothing else. You opened each one.
 - Acceptance criteria can be stated concretely.
 - Every fact the contract relies on (names, paths, repositories, commands) was checked at its source, including the ones the human gave you. One that can't be checked in the repository carries its source, or is asked.
 - The contract's text respects the project's rules. Check this once it's written and before it's committed: git history keeps the text after the closing commit deletes the file.

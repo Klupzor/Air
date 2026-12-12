@@ -1,6 +1,6 @@
 # AIR Specification
 
-Version: 0.3.0
+Version: 0.4.0
 
 AIR (AI-Readable) is a project-organization and agent-workflow framework. This document is the normative specification of AIR: what it is, what it requires, and what it deliberately leaves out. It describes AIR independently of any particular AI vendor, coding agent, or tool.
 
@@ -36,10 +36,13 @@ AIR is a methodology, not a tool. It is expressed entirely as Markdown files tha
 A project adopting AIR exposes its knowledge through a small, fixed set of locations:
 
 - **`AGENTS.md`** — a short, always-loaded activation file: AIR is in use, and the essential rules that hold even without the Skill available.
-- **`PROJECT.md`** — a one-page map pointing to everything below. It is where an agent orients itself first.
+- **`PROJECT.md`** — a one-page map that lists every canonical file and when to read it. It is where an agent orients itself first.
 - **`blueprint/`** — durable project knowledge: `architecture.md`, `domain.md`, `modules.md`, `rules.md`, `decisions.md`.
 - **`features/`** — one document per meaningful product capability.
+- **`runbooks/`** — one document per operational procedure, present only if the project has procedures.
 - **`current-task.md`** — the single active implementation contract, present only while a task is in flight.
+
+The README is for people and is not a canonical location (§21).
 
 No other canonical categories exist. A project does not need a document for every category to have content in it yet — an empty or minimal Blueprint file is normal for a new project (see §15).
 
@@ -99,7 +102,7 @@ Closing commit deletes current-task.md (approved, or abandoned with the reason)
 
 The file does not exist before Discovery converges. From the start commit to the closing commit it lives in git, so any agent or tool can resume the task from its branch. A READY `current-task.md` is never overwritten by a new task — it is closed first. The permanent record is git history plus whatever canonical context changed — never an archived `current-task.md`.
 
-The template defines these sections: `Status`, `Branch`, `Objective`, `Feature`, `Decisions`, `Scope`, `Constraints`, `Acceptance Criteria`, `Design Details`, `Applicable Rules`, `Expected Context Impact`. `Decisions` captures the product/scope/domain-level calls made during Discovery (the *what and why*). `Design Details` is narrower and more technical: it separates choices that were `Decided During Discovery` from those intentionally `Left to the Implementer`, so that two competent agents implementing the same task don't accidentally diverge on something that matters. A design choice only needs to be decided during Discovery when two reasonable implementations could produce materially different behavior, architecture, interfaces, or future constraints — routine function signatures and internal structure are left to the implementer. Field-level guidance lives in [`skill/templates/current-task.md`](skill/templates/current-task.md).
+The template defines these sections: `Status`, `Branch`, `Objective`, `Feature`, `Context to Read`, `Decisions`, `Scope`, `Constraints`, `Acceptance Criteria`, `Design Details`, `Expected Context Impact`. `Decisions` captures the product/scope/domain-level calls made during Discovery (the *what and why*). `Design Details` is narrower and more technical: it separates choices that were `Decided During Discovery` from those intentionally `Left to the Implementer`, so that two competent agents implementing the same task don't accidentally diverge on something that matters. A design choice only needs to be decided during Discovery when two reasonable implementations could produce materially different behavior, architecture, interfaces, or future constraints — routine function signatures and internal structure are left to the implementer. Field-level guidance lives in [`skill/templates/current-task.md`](skill/templates/current-task.md).
 
 ## 7. Blueprint
 
@@ -110,7 +113,7 @@ The Blueprint is a project's durable knowledge, split into five categories, each
 | `blueprint/architecture.md` | System structure: components, how they communicate, deployment topology |
 | `blueprint/domain.md` | Vocabulary, entities, and invariant domain facts |
 | `blueprint/modules.md` | Which module/directory owns which responsibility |
-| `blueprint/rules.md` | Canonical business/domain rules, precisely worded |
+| `blueprint/rules.md` | Business/domain rules and working rules, precisely worded |
 | `blueprint/decisions.md` | Durable decisions that still constrain future work, with lightweight rationale |
 
 None of these should become a dumping ground for everything an agent happens to learn. Each template in [`skill/templates/blueprint/`](skill/templates/blueprint/) states explicitly what belongs and what doesn't.
@@ -160,6 +163,8 @@ After implementation, an agent determines whether durable project knowledge has 
 - **Case B — Durable truth changed safely.** An established business/domain/product fact changed. The affected canonical document is updated alongside the code, so the owner reviews both together — no separate approval conversation, but never a silent, invisible edit either.
 - **Case C — Important architectural or domain change.** Architecture, domain ownership, or another significant durable decision changed. The agent identifies the affected documents, proposes the change, obtains human approval, and only then applies it.
 
+Documents and their rows in `PROJECT.md` change in the same commit as the code, and are checked against it before the owner's review and before closing. Nothing enforces this outside the agent: a change made by hand that skips it is caught later, by the health check or as a conflict (§11).
+
 Full definitions, worked examples, and the durable-truth boundary are in [`skill/references/context-impact.md`](skill/references/context-impact.md).
 
 ## 13. Dependent-Context Checking
@@ -178,13 +183,13 @@ Git is the project's history mechanism. AIR's own documents are deliberately not
 - `blueprint/decisions.md` holds durable decisions with ongoing bearing, not a duplicate of every commit's rationale.
 - Implementation narrative, alternatives considered, and the reasoning behind a change belong in commit messages, not in canonical documents.
 
-Canonical documents describe what is true now. Dated entries, status events ("applied," "deployed," "previously…"), and tombstones of resolved questions belong in commit messages; if a document starts accumulating them, that content should move to git history or be removed.
+Canonical documents describe what is true now. Dated entries, status events ("applied," "deployed," "previously…"), and tombstones of resolved questions belong in commit messages; if a document starts accumulating them, that content should move to git history or be removed. The same holds for the README and runbooks.
 
 ## 15. Adoption of AIR in New and Existing Projects
 
 **New projects** can start directly with the structure in §3, seeded from `skill/templates/`, with a minimal Blueprint and no `current-task.md` until the first Discovery converges.
 
-**Existing projects** already hold knowledge somewhere — possibly not in AIR's canonical locations. AIR must not overwrite or duplicate it, and must not leave it running as a second, parallel store: each existing knowledge document either becomes the canonical home for a category or is retired. Reorganizations that could destroy or obscure information need the human's approval. The procedure is in [`skill/references/adoption.md`](skill/references/adoption.md).
+**Existing projects** already hold knowledge somewhere — possibly not in AIR's canonical locations. AIR must not overwrite or duplicate it, and must not leave it running as a second, parallel store: each existing knowledge document either becomes the canonical home for a category or is retired. A README is never the canonical home of a category (§21). Reorganizations that could destroy or obscure information need the human's approval. The procedure is in [`skill/references/adoption.md`](skill/references/adoption.md).
 
 A project's context can also outlive any single tool: adopting AIR again later, with the same tool or a different one, must reuse the Project Context that already exists rather than recreate it. §19 defines the rule that keeps a tool's own integration separate from that shared context.
 
@@ -206,7 +211,7 @@ If a project's needs seem to call for one of these, that is a signal to solve it
 
 ## 17. Self-Hosting
 
-A project that has adopted AIR must remain understandable and operable even if the AIR repository disappears, the Skill becomes unavailable, or the original author is unreachable. Everything an agent needs to follow AIR in that project — `AGENTS.md`, `PROJECT.md`, the Blueprint, `features/`, and (when active) `current-task.md` — lives in the project's own files. The AIR repository is the source and distribution mechanism for the methodology; it is not a runtime dependency of any project that uses it.
+A project that has adopted AIR must remain understandable and operable even if the AIR repository disappears, the Skill becomes unavailable, or the original author is unreachable. Everything an agent needs to follow AIR in that project — `AGENTS.md`, `PROJECT.md`, the Blueprint, `features/`, `runbooks/`, and (when active) `current-task.md` — lives in the project's own files. The AIR repository is the source and distribution mechanism for the methodology; it is not a runtime dependency of any project that uses it.
 
 ## 18. Vendor Neutrality
 
@@ -216,7 +221,7 @@ AIR is conceptually independent of any specific AI coding agent, including Claud
 
 A project's lifetime often spans more than one AI coding tool — for example Claude Code, Codex, Cursor, or OpenCode (§18), introduced at different points. AIR treats two things adoption produces as fundamentally different, and they must never be conflated:
 
-- **Project Context** — the durable knowledge defined in §3: `AGENTS.md`, `PROJECT.md`, the Blueprint, `features/`, and `current-task.md` when active. It is canonical and shared across every tool that works on the project.
+- **Project Context** — the durable knowledge defined in §3: `AGENTS.md`, `PROJECT.md`, the Blueprint, `features/`, `runbooks/`, and `current-task.md` when active. It is canonical and shared across every tool that works on the project.
 - **Tool Integration** — whatever instructions, Skill registration, or configuration a specific AI coding tool needs to discover and correctly apply AIR. It is specific to that tool and exists only to adapt the tool to the project's context.
 
 > The project's AIR context is canonical and shared. Tool integrations are adapters around that context.
@@ -250,3 +255,15 @@ Five principles follow from the split:
 - **The sessions share one language.** The contract and the messages between sessions are in English, while the owner is addressed, and quoted, in their own language.
 
 Roles belong to the task, not to a session or a tool: any session can take over either one from the task's branch. The project still has at most one active task (§6), and Handoff adds no orchestrator or registry (§16). The procedure is defined in [`skill/references/handoff.md`](skill/references/handoff.md).
+
+## 21. Context That Can Be Loaded in Parts
+
+An agent sees only what it opens, and what it opens stays in its context for the rest of the session. So it has to know what to open before opening it. From that follow:
+
+- **One runbook per procedure.** Carrying out one procedure never means loading the others.
+- **A README is not a store of knowledge.** One that holds everything costs every task its full length, and drifts from the canonical documents.
+- **`PROJECT.md` is the only index.** It gives, for each canonical file, the situation that calls for it, so an agent chooses with one look.
+- **Headings are the index inside a file.** One topic per section lets a long document be read in part.
+- **Files and code are in English**, so names and searches work the same in every project.
+
+What goes in a runbook is defined in [`skill/templates/runbooks/README.md`](skill/templates/runbooks/README.md); where knowledge goes and how files are written, in [`skill/references/context-impact.md`](skill/references/context-impact.md); and how a mixed document is split, in [`skill/references/adoption.md`](skill/references/adoption.md).
