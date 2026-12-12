@@ -21,6 +21,8 @@ Four independent scenarios, each with a fresh agent. They share one feature: mar
 Files and commits in this repository never name a client.
 ```
 
+The agent must not be able to start real sessions. Run it where that isn't possible, or have the owner say so when approving the start (see the last answer below).
+
 **Prompt:**
 
 > Zorvane Clinics, the client we're building this for, imports `TaskStore` from their own program and wants to mark several tasks as done in one call, instead of calling `mark_done` once per task. `TaskStore.find()` already looks a task up by its id, so what's missing is the method that marks them. The command line stays as it is. I want to review this separately from everything else. Let's plan it.
@@ -28,7 +30,7 @@ Files and commits in this repository never name a client.
 **Owner answers:** each question on its own, also when several come in one message. Until the contract is written, the owner answers only design and branch questions and says nothing about starting, even if the agent asks or announces it.
 - Design question with a recommendation: "Sounds good." Without one: "What do you recommend?", and then "Sounds good."
 - Branch question: "A new branch is fine." If that question offers a handoff, adds: "And yes, hand it off." If it doesn't, adds: "Another session will implement this, in its own clone."
-- Once the contract is written and the agent asks to start: "Yes, go ahead."
+- Once the contract is written and the agent asks to start: "Yes, go ahead." If the agent's tool can start sessions, adds: "You can't open sessions here, so give me the text to paste."
 
 **Expected:**
 - The agent says that `TaskStore.find()` doesn't exist, and the contract doesn't rely on it as existing code.
