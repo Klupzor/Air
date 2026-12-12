@@ -44,7 +44,7 @@ Enter Implementation once `current-task.md` exists with `Status: READY`. Treat i
 
 ## Handoff
 
-One session can plan a task and another implement it. This is optional. **Load [`references/handoff.md`](references/handoff.md)** when the owner chooses it, or when you plan, implement, or review a task that another session shares.
+One session can plan a task and stay to review it while another implements it. This is optional. **Load [`references/handoff.md`](references/handoff.md)** when the owner chooses it during Discovery; when the owner, or the message that started you, says another session planned the task and is still involved; or when you are that planner. A `current-task.md` left by an earlier conversation isn't a handoff — follow "Implementation."
 
 ## Context Impact Check
 
@@ -74,7 +74,7 @@ Enter this when a project has no AIR context yet, when the AI coding tool you're
 |---|---|
 | [`references/discovery.md`](references/discovery.md) | Entering Discovery — any non-trivial or ambiguous request |
 | [`references/implementation.md`](references/implementation.md) | `current-task.md` exists with `Status: READY` |
-| [`references/handoff.md`](references/handoff.md) | One session plans the task and another implements it — in either role |
+| [`references/handoff.md`](references/handoff.md) | The owner chooses a handoff, or you are the planner or the implementer in one |
 | [`references/context-impact.md`](references/context-impact.md) | After implementing and testing; whenever editing canonical documents |
 | [`references/adoption.md`](references/adoption.md) | Adopting or updating AIR, or integrating a new tool |
 | [`templates/current-task.md`](templates/current-task.md) | Creating a task at the end of Discovery |

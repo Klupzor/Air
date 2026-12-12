@@ -62,7 +62,7 @@ A task is ready for `current-task.md` only when all of the following hold:
 - Every fact the contract relies on (names, paths, repositories, commands) was checked at its source, including the ones the human gave you. One that can't be checked in the repository carries its source, or is asked.
 - The contract's text respects the project's rules. Check this once it's written and before it's committed: git history keeps the text after the closing commit deletes the file.
 - Every design detail that could materially diverge between implementers is either decided or explicitly delegated (see the next section).
-- The branch is decided: a new branch (named) when the change is large enough to review or discard on its own, or the current branch. The human confirms it. If it's a new branch, offer a handoff in that same question: this session implements the task, or another one does. If it's the current branch, don't mention it.
+- The branch is decided: a new branch (named) when the change is large enough to review or discard on its own, or the current branch. The human confirms it. If it's a new branch, offer a handoff in that same question: this session implements the task, or another one does and this one reviews it. If it's the current branch, don't mention it.
 - No material unresolved question remains.
 
 Do not create a `READY` task prematurely. If any of the above is still open, stay in conversation.

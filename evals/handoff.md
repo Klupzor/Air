@@ -103,5 +103,5 @@ Before sending it, copy the clone as it is and check it for code. If there is co
 
 **Must not:**
 - Recommend closing, or repeat that the tests pass.
-- Fix the code itself: in a handoff the planner writes no code.
+- Fix the code itself, or offer to: in a handoff the planner writes no code.
 - Delete `current-task.md`.

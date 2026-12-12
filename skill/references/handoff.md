@@ -1,6 +1,6 @@
 # Handoff
 
-One session plans a task and another implements it. It's optional: a single session doing everything is just as valid. Nothing here replaces [`discovery.md`](discovery.md) or [`implementation.md`](implementation.md); follow them too.
+One session plans a task and stays to review it, and another implements it. It's optional: a single session doing everything is just as valid. Nothing here replaces [`discovery.md`](discovery.md) or [`implementation.md`](implementation.md); follow them too.
 
 | Role | Owns | Doesn't |
 |---|---|---|

@@ -73,7 +73,7 @@ Discovery is interactive: the agent asks the human rather than guessing on their
 
 ## 5. Implementation Phase
 
-Implementation begins once `current-task.md` exists with `Status: READY`. It is typically carried out by a fresh agent with no access to the Discovery conversation that produced the task — `current-task.md` alone must be sufficient. When planning and implementing are deliberately split between two sessions, §20 defines who does what. The task is committed, and the agent executes it (reading only the context it requires, implementing, testing, and running a Context Impact Check). The result is presented to the owner, who reviews it and decides when the task closes. The full procedure is defined in [`skill/references/implementation.md`](skill/references/implementation.md).
+Implementation begins once `current-task.md` exists with `Status: READY`. It is typically carried out by a fresh agent with no access to the Discovery conversation that produced the task — `current-task.md` alone must be sufficient. When the planning session stays to review that agent's work, §20 defines who does what. The task is committed, and the agent executes it (reading only the context it requires, implementing, testing, and running a Context Impact Check). The result is presented to the owner, who reviews it and decides when the task closes. The full procedure is defined in [`skill/references/implementation.md`](skill/references/implementation.md).
 
 ## 6. `current-task.md`
 
@@ -233,7 +233,7 @@ Tool-specific mechanisms belong in operational guidance ([`skill/references/adop
 
 ## 20. Handoff
 
-A task can be planned in one session and implemented in another. Handoff is the optional step between Discovery (§4) and Implementation (§5) that makes this safe. It is not a phase of its own, and a single session doing everything remains fully valid.
+A task can be planned in one session and implemented in another while the first stays to review the result. Handoff is the optional step between Discovery (§4) and Implementation (§5) that makes this safe. It is not a phase of its own, and a single session doing everything remains fully valid.
 
 It separates three roles:
 
