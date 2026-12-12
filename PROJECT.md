@@ -5,7 +5,7 @@ AIR is a Markdown-only methodology for making software projects readable by AI c
 | Topic | Location |
 |---|---|
 | Domain (what AIR is, its concepts and principles) | [`SPEC.md`](SPEC.md) |
-| Features (what AIR does: Discovery, Implementation, Context Impact, Adoption) | [`SPEC.md`](SPEC.md) and the procedures in [`skill/references/`](skill/references/) |
+| Features (what AIR does: Discovery, Implementation, Handoff, Context Impact, Adoption) | [`SPEC.md`](SPEC.md) and the procedures in [`skill/references/`](skill/references/) |
 | Architecture | [`blueprint/architecture.md`](blueprint/architecture.md) |
 | Modules (which file owns which concept) | [`blueprint/modules.md`](blueprint/modules.md) |
 | Rules (how AIR's own documents are written) | [`blueprint/rules.md`](blueprint/rules.md) |

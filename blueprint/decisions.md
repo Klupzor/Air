@@ -25,3 +25,7 @@ Adoption requires only access to the Skill (already available, or read from the 
 ## D6: Project context outlives tools
 
 The project's context is shared and canonical; each AI coding tool gets only a thin integration that points at it (`SPEC.md` §19).
+
+## D7: Handoff is optional and separates who plans from who implements
+
+A task can be planned in one session and implemented in another, or done entirely in one. When it is handed off, the planner owns the contract, makes the start commit, and reviews without writing code; the implementer writes the code and makes every later commit; the owner approves starting and closing. Handoff stays plain Markdown and agent judgment (D1), and there is still only one active task.
