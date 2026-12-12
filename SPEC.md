@@ -241,10 +241,12 @@ It separates three roles:
 - **The planner** owns the contract and reviews the result. It writes no code, so its review stays independent.
 - **The implementer** writes the code, and checks the contract against the repository before relying on it.
 
-Three principles follow from the split:
+Five principles follow from the split:
 
 - **The contract must stand on its own.** The implementer never saw the Discovery conversation, so the owner approves the written contract rather than the design discussed, and the planner commits it before the other session starts: git is the only thing both sessions are sure to share.
 - **Approval does not stretch.** It reaches the implementer through another session, in the owner's own words, and covers only what they say.
 - **A report is not evidence.** The planner verifies the result itself, against both the contract and what the owner originally asked for.
+- **The models can differ.** The most capable model plans and reviews; a cheaper one can implement, and the smaller it is, the more detailed the contract has to be.
+- **The sessions share one language.** The contract and the messages between sessions are in English, while the owner is addressed, and quoted, in their own language.
 
 Roles belong to the task, not to a session or a tool: any session can take over either one from the task's branch. The project still has at most one active task (§6), and Handoff adds no orchestrator or registry (§16). The procedure is defined in [`skill/references/handoff.md`](skill/references/handoff.md).

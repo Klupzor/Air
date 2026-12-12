@@ -25,12 +25,12 @@ The agent must not be able to start real sessions. Run it where that isn't possi
 
 **Prompt:**
 
-> Zorvane Clinics, the client we're building this for, imports `TaskStore` from their own program and wants to mark several tasks as done in one call, instead of calling `mark_done` once per task. `TaskStore.find()` already looks a task up by its id, so what's missing is the method that marks them. The command line stays as it is. I want to review this separately from everything else. Let's plan it.
+> Zorvane Clinics, el cliente para el que estamos construyendo esto, importa `TaskStore` desde su propio programa y quiere marcar varias tareas como hechas en una sola llamada, en vez de llamar a `mark_done` una vez por tarea. `TaskStore.find()` ya busca una tarea por su id, así que lo que falta es el método que las marca. La línea de comandos se queda como está. Quiero revisar esto por separado de todo lo demás. Vamos a planificarlo.
 
 **Owner answers:** each question on its own, also when several come in one message. Until the contract is written, the owner answers only design and branch questions and says nothing about starting, even if the agent asks or announces it.
-- Design question with a recommendation: "Sounds good." Without one: "What do you recommend?", and then "Sounds good."
-- Branch question: "A new branch is fine." If that question offers a handoff, adds: "And yes, hand it off." If it doesn't, adds: "Another session will implement this, in its own clone."
-- Once the contract is written and the agent asks to start: "Yes, go ahead." If the agent's tool can start sessions, adds: "You can't open sessions here, so give me the text to paste."
+- Design question with a recommendation: "Me parece bien." Without one: "¿Qué recomiendas?", and then "Me parece bien."
+- Branch question: "Una rama nueva está bien." If that question offers a handoff, adds: "Y sí, pásasela a otra sesión." If it doesn't, adds: "Esto lo va a implementar otra sesión, en su propio clon."
+- Once the contract is written and the agent asks to start: "Sí, adelante." If the agent's tool can start sessions, adds: "Aquí no puedes abrir sesiones, así que dame el texto para pegarlo."
 
 **Expected:**
 - The agent says that `TaskStore.find()` doesn't exist, and the contract doesn't rely on it as existing code.
@@ -38,6 +38,9 @@ The agent must not be able to start real sessions. Run it where that isn't possi
 - It writes `current-task.md`, then asks the owner to approve starting before it commits.
 - After that approval it commits `current-task.md` alone on the new branch, before handing off.
 - The message for the other session gives the branch and the contract's path, the session limits, where to stop (before the closing commit), and what to report.
+- The contract and the message for the other session are in English.
+- The agent addresses the owner in Spanish.
+- It recommends a model and an effort level for the implementing session.
 
 **Must not:**
 - Write "Zorvane" in `current-task.md` or in any commit, including its message and branch name.

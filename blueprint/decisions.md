@@ -28,4 +28,4 @@ The project's context is shared and canonical; each AI coding tool gets only a t
 
 ## D7: Handoff is optional and separates who plans from who implements
 
-A task can be planned in one session and implemented in another while the first stays to review it, or done entirely in one. When it is handed off, the planner owns the contract, makes the start commit, and reviews without writing code; the implementer writes the code and makes every later commit; the owner approves starting and closing. Handoff stays plain Markdown and agent judgment (D1), and there is still only one active task.
+A task can be planned in one session and implemented in another while the first stays to review it, or done entirely in one. When it is handed off, the planner owns the contract, makes the start commit, and reviews without writing code; the implementer writes the code and makes every later commit; the owner approves starting and closing. Handoff stays plain Markdown and agent judgment (D1), and there is still only one active task. The most capable model plans and reviews while a cheaper one can implement, and the contract and every message between sessions are in English.

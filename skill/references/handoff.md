@@ -12,10 +12,12 @@ Any session can take over either role from the task's branch. The owner can go b
 
 ## Planner: handing off
 
-1. **Get approval to start.** Write `current-task.md`, show it to the owner, and ask whether to start. An earlier yes to the design or the branch doesn't count: the owner hadn't seen the contract.
-2. **Make the start commit** once approved, as in `implementation.md` step 2.
-3. **Make it visible to the other session.** Another working copy only sees what is in git. If that takes a push, ask the owner first.
-4. **Start the other session** with whatever your tool offers. If it offers nothing, give the owner a prompt to paste. Either way the message states:
+1. **Choose the implementer's model and effort.** Plan and review on the most capable model; the implementer can run on a cheaper one (for example, Opus planning and Sonnet implementing). Lower effort suits mechanical or fully specified work, higher effort suits wording, design judgment, or debugging. State both when you start the session, or recommend them to the owner if they start it. The owner's choice always wins, and you never change your own model or effort. If the tool has no such settings, skip this step.
+2. **Write the contract in English**, in more detail the smaller the implementer's model is: it never saw the conversation. Every message between sessions, in either direction, is in English too. The owner is still addressed in their own language.
+3. **Get approval to start.** Show the owner `current-task.md`, explaining it in their language if that differs, and ask whether to start. An earlier yes to the design or the branch doesn't count: the owner hadn't seen the contract.
+4. **Make the start commit** once approved, as in `implementation.md` step 2.
+5. **Make it visible to the other session.** Another working copy only sees what is in git. If that takes a push, ask the owner first.
+6. **Start the other session** with whatever your tool offers. If it offers nothing, give the owner a prompt to paste. Either way the message states:
    - the branch, and the contract's path;
    - limits on the session, such as not pushing;
    - where to stop: before the closing commit;
@@ -35,7 +37,7 @@ The planner decides what the contract says. It corrects a factual error and tell
 
 ## Approvals
 
-- Relay the owner's approval in their exact words. It covers only what those words say: praise, or a yes to continue, doesn't approve closing. If closing is all that's left and nobody has approved it, ask.
+- Relay the owner's approval in their exact words, in the language they used, even inside an English message. It covers only what those words say: praise, or a yes to continue, doesn't approve closing. If closing is all that's left and nobody has approved it, ask.
 - If a tool needs the owner's permission directly, the owner gives it in that session. Never ask another session to do what yours was denied.
 
 ## Planner: reviewing
