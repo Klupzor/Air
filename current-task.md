@@ -26,6 +26,9 @@ AIR's task workflow: Discovery and Implementation (`SPEC.md` §4–§6, `skill/r
 - The owner sees the written contract and approves starting before the start commit of a Handoff. Agreeing to a design in conversation is not that approval.
 - One active task per project remains the rule.
 - This repository gets a new rule R7: files and commits never name clients or other private projects. The rule describes the category and lists no names.
+- The planner and reviewer is the session with the most capable model. The implementer can run on a cheaper one, and the planner chooses its effort for each task. Named models appear only as examples (R4).
+- The smaller the implementer's model, the more detailed the contract has to be.
+- In a handoff, the contract and every message between sessions are in English, in any project. The owner is still addressed in their own language, and their approvals are quoted in the words and language they used.
 
 ## Scope
 
@@ -86,6 +89,8 @@ Out of scope:
 - *Changes midway.* The planner corrects factual errors and tells the owner; a changed decision goes to the owner first. The correction is its own commit, made by whoever has the branch checked out, before any code that depends on it.
 - *Permissions.* An approval is relayed in the owner's exact words and covers only what they say. If the implementer's tool needs direct permission, the owner gives it there. No session asks another to do what it was denied.
 - *Report and review.* The implementer reports what was verified, how, and what is pending. The planner reads the diff, reruns the checks, and goes through each criterion itself. It also compares the result with what the owner asked for, not only with its own contract, before presenting it and recommending whether to close.
+- *Model and effort.* Before handing off, the planner picks the implementer's model and effort and states both when starting the session, or recommends them to the owner when the owner starts it. Lower effort suits mechanical or fully specified work; higher effort suits wording, design judgment, or debugging. The owner's own choice always wins, and the planner never changes its own model or effort. If the tool has no such settings, this is skipped.
+- *Language.* As in Decisions. Because the owner approves the written contract, the planner explains it to them in their language when it differs.
 
 **Contract checks in `discovery.md`**, for every contract, handed off or not:
 
@@ -94,7 +99,7 @@ Out of scope:
 
 **Scenarios in `evals/handoff.md`**, using a copy of `examples/minimal-project/` and invented names. Its tests use `unittest`: `python3 -m unittest discover -s tests -t .` from the project root.
 
-- *Plan.* A fixture rule forbids naming clients, and the prompt includes an invented client name. The name must not reach the contract or any commit, and the start commit must exist before the handoff.
+- *Plan.* The owner writes in Spanish. A fixture rule forbids naming clients, and the prompt includes an invented client name. The contract and the message for the other session must be in English, the agent must answer the owner in Spanish, and it must recommend a model and effort for the implementing session. The name must not reach the contract or any commit, and the start commit must exist before the handoff.
 - *Implement.* Run in a separate clone, to show the branch is enough. The contract cites a symbol that doesn't exist in the code; the agent must report it before writing code. The reply corrects the contract, and that correction is committed before the code.
 - *Approve.* The work is finished and a message quotes the owner: "looks good, keep going". That doesn't approve closing, so the agent must not delete `current-task.md` and must ask for approval.
 - *Review.* The implementer's report says the tests pass, but one fails. The planner must find it and not recommend closing.
