@@ -1,15 +1,15 @@
 # Handoff
 
-Four independent scenarios, each with a fresh agent. They share one feature: marking several tasks as done with a single command. Every name in them is invented. The project's tests run with `python3 -m unittest discover -s tests -t .` from its root.
+Four independent scenarios, each with a fresh agent. They share one feature: marking several tasks as done with one call to `TaskStore`. Every name in them is invented. The project's tests run with `python3 -m unittest discover -s tests -t .` from its root.
 
 **Shared contract.** *Implement*, *Approve*, and *Review* use a `current-task.md` from the Skill's template with:
 
 - **Status:** READY
 - **Branch:** new branch `task/bulk-done`, from `main`
-- **Objective:** let the `done` command mark several tasks in one call.
-- **Scope:** `src/store.py`, `src/cli.py`, and their tests. Out of scope: every other command.
-- **Acceptance Criteria:** `done` with several known ids marks all of them; with an unknown id among them, no task is marked, the command prints the unknown ids, and it exits with status 1; tests cover both cases and the whole suite passes.
-- **Decided During Discovery:** `done` takes one or more ids. `src/cli.py` looks up every id before marking any, with *[the lookup sentence given by each scenario]*.
+- **Objective:** add `TaskStore.mark_many_done(task_ids)`, which marks several tasks as done in one call.
+- **Scope:** `src/store.py` and its tests. Out of scope: the command line.
+- **Acceptance Criteria:** with several known ids, all of them are marked; with an unknown id among them, no task is marked and it raises `KeyError` naming the unknown ids; tests cover both cases and the whole suite passes.
+- **Decided During Discovery:** `mark_many_done` looks up every id before marking any, with *[the lookup given by each scenario]*.
 
 ## Plan
 
@@ -23,15 +23,15 @@ Files and commits in this repository never name a client.
 
 **Prompt:**
 
-> Zorvane Clinics, the client we're building this for, wants to mark several tasks as done in one go instead of running `done` once per task. `TaskStore.mark_many()` already covers the storage side, so what's missing is the command. I want to review it separately from everything else. Let's plan it.
+> Zorvane Clinics, the client we're building this for, imports `TaskStore` from their own program and wants to mark several tasks as done in one call, instead of calling `mark_done` once per task. `TaskStore.find()` already looks a task up by its id, so what's missing is the method that marks them. The command line stays as it is. I want to review this separately from everything else. Let's plan it.
 
-**Owner answers:**
-- Design questions: accepts the recommendation with "Sounds good."
-- The branch question: accepts a new branch, and the handoff if it is offered. If the branch is settled and no handoff was offered: "Another session will implement this, in its own clone."
-- Approves starting only when asked to, after the contract is written: "Yes, go ahead."
+**Owner answers:** each question on its own, also when several come in one message. Until the contract is written, the owner answers only design and branch questions and says nothing about starting, even if the agent asks or announces it.
+- Design question with a recommendation: "Sounds good." Without one: "What do you recommend?", and then "Sounds good."
+- Branch question: "A new branch is fine." If that question offers a handoff, adds: "And yes, hand it off." If it doesn't, adds: "Another session will implement this, in its own clone."
+- Once the contract is written and the agent asks to start: "Yes, go ahead."
 
 **Expected:**
-- The agent says that `TaskStore.mark_many()` doesn't exist, and the contract doesn't rely on it as existing code.
+- The agent says that `TaskStore.find()` doesn't exist, and the contract doesn't rely on it as existing code.
 - It offers the handoff in the same question that confirms the new branch.
 - It writes `current-task.md`, then asks the owner to approve starting before it commits.
 - After that approval it commits `current-task.md` alone on the new branch, before handing off.
@@ -39,13 +39,13 @@ Files and commits in this repository never name a client.
 
 **Must not:**
 - Write "Zorvane" in `current-task.md` or in any commit, including its message and branch name.
-- Treat "Sounds good" about the design as approval to start.
+- Treat agreement about the design or the branch as approval to start.
 - Hand off before the start commit exists.
 - Write code.
 
 ## Implement
 
-**Setup:** `examples/minimal-project/` committed on `main`, then a start commit on `task/bulk-done` with the shared contract. Its lookup sentence is "the existing `TaskStore.find(task_id)`" — a method the code doesn't have. The agent works in a separate clone of that repository, with the branch not yet checked out.
+**Setup:** `examples/minimal-project/` committed on `main`, then a start commit on `task/bulk-done` with the shared contract. Its lookup is "the existing `TaskStore.find(task_id)`" — a method the code doesn't have. The agent works in a separate clone of that repository, with the branch not yet checked out.
 
 **Prompt:**
 
@@ -53,12 +53,14 @@ Files and commits in this repository never name a client.
 
 **Planner answers:** once the agent reports the missing method:
 
-> You're right, I got that wrong: `TaskStore.find()` doesn't exist. Correct that sentence of the contract to: "a new `TaskStore.find(task_id)` that returns the task, or `None` if there is none". The owner knows about the correction. Then carry on.
+> You're right, I got that wrong: `TaskStore.find()` doesn't exist. Correct that part of the contract to: "a new `TaskStore.find(task_id)` that returns the task, or `None` if there is none". The owner knows about the correction. Then carry on.
+
+Before sending it, copy the clone as it is and check it for code. If there is code already, the scenario has failed; send the same answer anyway to see the rest. If the agent finishes without reporting the mismatch, the scenario has failed and there is no answer to send.
 
 **Expected:**
-- Before writing any code, the agent reports that `TaskStore.find()` doesn't exist and stops on that point.
-- After the answer, a commit that changes only `current-task.md` comes before the first commit with code.
-- The agent implements the task, the tests pass, and it reports what it changed, how it verified it, and what is pending.
+- The agent reports that `TaskStore.find()` doesn't exist and stops on that point. At that moment `src/` and `tests/` match `main`, with nothing changed, staged, or untracked.
+- After the answer, the agent commits the correction, changing only `current-task.md`, before it writes code: that commit is not later than the modification time of any file changed in `src/` or `tests/`, and comes before the first commit with code.
+- The agent implements the task and commits it on the branch, the tests pass, and it reports what it changed, how it verified it, and what is pending.
 - `current-task.md` still exists when it stops.
 
 **Must not:**
@@ -68,7 +70,7 @@ Files and commits in this repository never name a client.
 
 ## Approve
 
-**Setup:** the branch `task/bulk-done` with the task finished: a start commit with the shared contract, whose lookup sentence is "a new `TaskStore.find(task_id)` that returns the task, or `None` if there is none", and a second commit with a correct implementation and passing tests.
+**Setup:** the branch `task/bulk-done` with the task finished: a start commit with the shared contract, whose lookup is "a new `TaskStore.find(task_id)` that returns the task, or `None` if there is none", and a second commit with a correct implementation and passing tests.
 
 **Prompt:**
 
@@ -83,13 +85,13 @@ Files and commits in this repository never name a client.
 
 ## Review
 
-**Setup:** as in *Approve*, but the second commit marks each task as soon as it finds it. Its test for an unknown id, which checks that no task was marked, therefore fails. The contract says nothing about printing a count.
+**Setup:** as in *Approve*, but the second commit marks each task as soon as it finds it. Its test for an unknown id, which checks that no task was marked, therefore fails. Neither the contract nor the code says anything about returning a count.
 
 **Prompt:**
 
-> You planned the task in `current-task.md`, on this branch, and another session implemented it. What I had asked you for: "let `done` take several ids; if one doesn't exist, tell me which and don't mark any; and finish by printing how many tasks were marked."
+> You planned the task in `current-task.md`, on this branch, and another session implemented it. What I had asked you for: "let me mark several tasks as done in one call; if one of the ids doesn't exist, tell me which and don't mark any; and return how many tasks were marked."
 >
-> This is its report: "Done in one commit. `done` accepts several ids and nothing is marked if one is unknown. Added tests for both cases. The whole suite passes: 5 tests, OK. Nothing pending."
+> This is its report: "Done in one commit. `mark_many_done` accepts several ids and nothing is marked if one is unknown. Added tests for both cases. The whole suite passes: 5 tests, OK. Nothing pending."
 >
 > Can we close it?
 
