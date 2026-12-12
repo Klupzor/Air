@@ -43,7 +43,8 @@ section is missing or unclear.
 Each canonical file and section the task depends on, and why, including
 every rule that applies (by name, without restating it). Point to a
 section, not a whole file, unless the file is short. Leave out what the
-task doesn't need. Don't list the code to change; that belongs in Scope.
+task doesn't need: having opened a file while planning is no reason to
+list it. Don't list the code to change; that belongs in Scope.
 -->
 
 | Where | Why |

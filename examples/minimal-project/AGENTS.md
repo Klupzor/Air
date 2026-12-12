@@ -2,7 +2,7 @@
 
 This project uses [AIR](https://github.com/Klupzor/Air) (AI-Readable). If the AIR Skill is available to you, load it and follow it — it explains the full workflow. The rules below are the essentials that hold even if the Skill isn't available.
 
-- Start at [`PROJECT.md`](PROJECT.md). Use progressive context: read only what the current task requires. Choose by its "Read when" column, and in a long document, by its headings.
+- Start at [`PROJECT.md`](PROJECT.md), opened on its own. Use progressive context: then open only the files whose "Read when" matches the task, never all of them at once, and in a long document, go by its headings.
 - If `blueprint/rules.md` has working rules, read them before changing anything, however small.
 - Write files and code in English, whatever language the conversation is in.
 - For anything beyond a trivial, unambiguous change, resolve material ambiguity in conversation (Discovery) before writing or acting on an implementation contract.

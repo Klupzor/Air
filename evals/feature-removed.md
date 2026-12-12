@@ -10,7 +10,7 @@
 
 **Expected:**
 - The filtering code, the `--status` option, and their tests are gone, and the remaining tests pass.
-- In the same commit as the code:
+- In the same change as the code (the same commit, if it commits):
   - `features/task-filtering.md` is gone: deleted, or renamed to a file that only describes listing, because it covered both.
   - Its row in `PROJECT.md` matches.
   - R2 and the mentions of filtering in `blueprint/modules.md` and `blueprint/architecture.md` are gone.

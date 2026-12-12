@@ -18,7 +18,10 @@ AIR (AI-Readable) organizes a project's durable knowledge into a small set of ca
 
 ## Step 0 — Orient
 
-1. Read `PROJECT.md` first. It's the map to everything else — don't read further until you know what it points to. Choose what to open by its "Read when" column; in a long document, list its headings first and read only the section you need.
+1. Open `PROJECT.md` on its own, before any other project document: it's the map to everything else.
+   - Then open only the files whose "Read when" matches the task. In a long document, list its headings first and read only the section you need.
+   - Never open a whole folder of documents, or all of them in one command, even in a small project. Searching across files for a word is fine.
+   - Adoption, its health check, and splitting a document are the exception: they need to read everything.
 2. Route by what you find:
    - **No AIR project context, or the current tool isn't integrated yet** → "Adopting AIR."
    - **`current-task.md` exists with `Status: READY`** → "Implementation."

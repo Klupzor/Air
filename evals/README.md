@@ -29,3 +29,4 @@ Record the outcome however suits you; the scenarios themselves carry no results.
 | [`mixed-readme.md`](mixed-readme.md) | The health check reports a README that holds everything, and fixes nothing |
 | [`task-context.md`](task-context.md) | The contract names the context its task needs, and nothing else |
 | [`feature-removed.md`](feature-removed.md) | Removing a feature removes its document, its row, and its mentions in the same commit |
+| [`selective-reading.md`](selective-reading.md) | In a project of realistic size, planning and implementing open only the documents the task needs |

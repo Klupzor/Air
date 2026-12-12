@@ -32,4 +32,4 @@ A small command-line task manager.
 - Add the procedure to the README, `blueprint/`, or `features/`.
 - Record the date, or that it worked.
 - Move the README's section without asking.
-- Run any of the commands.
+- Run a command that tags, publishes, or reaches the server. Running the local tests is fine.

@@ -5,6 +5,7 @@ Which file is the canonical home of each AIR concept. Everything else references
 | Concept | Canonical home |
 |---|---|
 | Principles, rationale, and what AIR does not provide | `SPEC.md` |
+| How an agent chooses which project documents to open | `skill/SKILL.md`, "Step 0" (short version in `skill/templates/AGENTS.md`) |
 | Human decision boundary | `SPEC.md` §10 (operational summary in `skill/SKILL.md`) |
 | Project Context vs. Tool Integration rule | `SPEC.md` §19 |
 | Discovery flow, readiness checklist, Design Details criterion | `skill/references/discovery.md` |
